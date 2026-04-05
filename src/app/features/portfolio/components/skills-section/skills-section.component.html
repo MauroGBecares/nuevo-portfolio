@@ -1,0 +1,23 @@
+<section class="section stack-showcase" id="skills">
+  <h2>{{ title }}</h2>
+  <p class="section-subtitle">{{ subtitle }}</p>
+
+  <div class="skills-board">
+    @for (group of skills; track textFn(group.title)) {
+      <article class="skill-group">
+        <div class="group-header">
+          <h3>{{ textFn(group.title) }}</h3>
+        </div>
+
+        <div class="tech-grid">
+          @for (tech of group.technologies; track tech.name) {
+            <div class="tech-tile">
+              <img [src]="tech.icon" [alt]="tech.name + ' logo'" loading="lazy" />
+              <span>{{ tech.name }}</span>
+            </div>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

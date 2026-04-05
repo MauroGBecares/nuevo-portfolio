@@ -1,0 +1,30 @@
+<header class="hero" id="inicio">
+  <div class="hero-layout">
+    <div class="hero-content">
+      <p class="eyebrow">{{ eyebrow }}</p>
+      <h1>{{ headline }}</h1>
+      <p class="role">{{ role }}</p>
+      <p class="intro">{{ intro }}</p>
+
+      <div class="hero-actions">
+        <a class="button solid" href="#proyectos">{{ primaryActionLabel }}</a>
+        <a class="button ghost" [href]="emailHref">{{ secondaryActionLabel }}</a>
+      </div>
+    </div>
+
+    <aside class="profile-card">
+      <img src="img/foto-perfil.png" alt="Foto de Mauro Becares" loading="eager" />
+      <p class="location">{{ location }}</p>
+      <p class="status">{{ status }}</p>
+    </aside>
+  </div>
+
+  <div class="metrics-grid">
+    @for (metric of metrics; track metric.value) {
+      <article class="metric-card">
+        <h2>{{ metric.value }}</h2>
+        <p>{{ textFn(metric.label) }}</p>
+      </article>
+    }
+  </div>
+</header>

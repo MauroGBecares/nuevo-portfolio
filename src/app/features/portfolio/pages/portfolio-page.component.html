@@ -1,0 +1,65 @@
+<main>
+  <nav class="topbar">
+    <a class="brand" href="#inicio">MB</a>
+
+    <div class="links">
+      <a href="#sobre-mi">{{ text(navigation.about) }}</a>
+      <a href="#skills">{{ text(navigation.skills) }}</a>
+      <a href="#experiencia">{{ text(navigation.experience) }}</a>
+      <a href="#proyectos">{{ text(navigation.projects) }}</a>
+      <a href="#contacto">{{ text(navigation.contact) }}</a>
+    </div>
+
+    <div class="lang-switch">
+      <button type="button" [class.active]="locale === 'es'" (click)="setLocale('es')">ES</button>
+      <button type="button" [class.active]="locale === 'en'" (click)="setLocale('en')">EN</button>
+    </div>
+  </nav>
+
+  <app-hero-section
+    [headline]="headline"
+    [role]="text(role)"
+    [eyebrow]="text(hero.eyebrow)"
+    [intro]="text(hero.intro)"
+    [primaryActionLabel]="text(hero.primaryAction)"
+    [secondaryActionLabel]="text(hero.secondaryAction)"
+    [emailHref]="contactLinks.email"
+    [metrics]="metrics"
+    [textFn]="text"
+    [location]="location"
+    [status]="status"
+  />
+
+  <app-about-section
+    [title]="text(about.title)"
+    [paragraphA]="text(about.paragraphA)"
+    [paragraphB]="text(about.paragraphB)"
+  />
+
+  <app-skills-section
+    [title]="text(labels.stackTitle)"
+    [subtitle]="text(labels.stackSubtitle)"
+    [skills]="skills"
+    [textFn]="text"
+  />
+
+  <app-experience-section [title]="text(labels.experienceTitle)" [experience]="experience" [textFn]="text" />
+
+  <app-projects-section
+    [title]="text(labels.projectsTitle)"
+    [projects]="projects"
+    [websiteLabel]="text(labels.website)"
+    [repositoryLabel]="text(labels.repository)"
+    [contactApiLabel]="text(labels.contactApi)"
+    [textFn]="text"
+  />
+
+  <app-contact-section
+    [title]="text(labels.contactTitle)"
+    [description]="text(labels.contactDescription)"
+    [email]="'maurobecares26@gmail.com'"
+    [emailHref]="contactLinks.email"
+    [linkedInHref]="contactLinks.linkedin"
+    [githubHref]="contactLinks.github"
+  />
+</main>

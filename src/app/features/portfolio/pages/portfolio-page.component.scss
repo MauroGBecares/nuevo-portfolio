@@ -1,0 +1,92 @@
+:host {
+  color: #dcecff;
+  display: block;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 2rem 1.2rem 4rem;
+}
+
+.topbar {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.brand {
+  background: linear-gradient(130deg, #1f9bff 0%, #0a4f9c 100%);
+  border-radius: 12px;
+  color: #f2f8ff;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.75rem;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.links a {
+  color: #c8ddf4;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: #69b6ff;
+}
+
+.lang-switch {
+  background: rgb(2 11 24 / 65%);
+  border: 1px solid rgb(86 126 161 / 30%);
+  border-radius: 999px;
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+}
+
+.lang-switch button {
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: #8eb8df;
+  cursor: pointer;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.7rem;
+}
+
+.lang-switch button.active {
+  background: linear-gradient(130deg, #2da0ff 0%, #125da7 100%);
+  color: #eaf5ff;
+}
+
+@media (max-width: 780px) {
+  main {
+    padding: 1rem 1rem 3rem;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .lang-switch {
+    align-self: flex-end;
+  }
+}

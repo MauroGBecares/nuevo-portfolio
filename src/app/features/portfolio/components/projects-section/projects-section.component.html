@@ -1,0 +1,22 @@
+<section class="section" id="proyectos">
+  <h2>{{ title }}</h2>
+
+  <div class="projects-grid">
+    @for (project of projects; track project.name) {
+      <article class="project-card">
+        <h3>{{ project.name }}</h3>
+        <p>{{ textFn(project.description) }}</p>
+        <p class="stack">{{ project.stack }}</p>
+        <div class="project-links">
+          @if (project.website) {
+            <a [href]="project.website" target="_blank" rel="noreferrer">{{ websiteLabel }}</a>
+          }
+          <a [href]="project.repository" target="_blank" rel="noreferrer">{{ repositoryLabel }}</a>
+          @if (project.extraRepository) {
+            <a [href]="project.extraRepository" target="_blank" rel="noreferrer">{{ contactApiLabel }}</a>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>
