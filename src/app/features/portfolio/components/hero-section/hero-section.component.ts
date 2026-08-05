@@ -10,6 +10,7 @@ export class HeroSectionComponent {
   @Input({ required: true }) headline!: string;
   @Input({ required: true }) role!: string;
   @Input({ required: true }) eyebrow!: string;
+  @Input({ required: true }) availability!: string;
   @Input({ required: true }) intro!: string;
   @Input({ required: true }) primaryActionLabel!: string;
   @Input({ required: true }) secondaryActionLabel!: string;

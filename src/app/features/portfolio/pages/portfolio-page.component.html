@@ -1,6 +1,11 @@
-<main>
-  <nav class="topbar">
-    <a class="brand" href="#inicio">MB</a>
+<a class="skip-link" href="#contenido">{{ text(labels.skipToContent) }}</a>
+
+<div class="page-shell">
+  <nav class="topbar" aria-label="Navegación principal">
+    <a class="brand" href="#inicio" aria-label="Mauro Becares, inicio">
+      <span class="brand-mark">MB</span>
+      <span class="brand-name">Mauro Becares</span>
+    </a>
 
     <div class="links">
       <a href="#sobre-mi">{{ text(navigation.about) }}</a>
@@ -10,56 +15,93 @@
       <a href="#contacto">{{ text(navigation.contact) }}</a>
     </div>
 
-    <div class="lang-switch">
-      <button type="button" [class.active]="locale === 'es'" (click)="setLocale('es')">ES</button>
-      <button type="button" [class.active]="locale === 'en'" (click)="setLocale('en')">EN</button>
+    <div class="lang-switch" aria-label="Idioma">
+      <button
+        type="button"
+        [class.active]="locale === 'es'"
+        [attr.aria-pressed]="locale === 'es'"
+        (click)="setLocale('es')"
+      >
+        ES
+      </button>
+      <span aria-hidden="true">/</span>
+      <button
+        type="button"
+        [class.active]="locale === 'en'"
+        [attr.aria-pressed]="locale === 'en'"
+        (click)="setLocale('en')"
+      >
+        EN
+      </button>
     </div>
   </nav>
 
-  <app-hero-section
-    [headline]="headline"
-    [role]="text(role)"
-    [eyebrow]="text(hero.eyebrow)"
-    [intro]="text(hero.intro)"
-    [primaryActionLabel]="text(hero.primaryAction)"
-    [secondaryActionLabel]="text(hero.secondaryAction)"
-    [emailHref]="contactLinks.email"
-    [metrics]="metrics"
-    [textFn]="text"
-    [location]="location"
-    [status]="status"
-  />
+  <main id="contenido">
+    <app-hero-section
+      [headline]="headline"
+      [role]="text(role)"
+      [eyebrow]="text(hero.eyebrow)"
+      [availability]="text(hero.availability)"
+      [intro]="text(hero.intro)"
+      [primaryActionLabel]="text(hero.primaryAction)"
+      [secondaryActionLabel]="text(hero.secondaryAction)"
+      [emailHref]="contactLinks.email"
+      [metrics]="metrics"
+      [textFn]="text"
+      [location]="location"
+      [status]="status"
+    />
 
-  <app-about-section
-    [title]="text(about.title)"
-    [paragraphA]="text(about.paragraphA)"
-    [paragraphB]="text(about.paragraphB)"
-  />
+    <app-about-section
+      [sectionLabel]="text(labels.aboutEyebrow)"
+      [title]="text(about.title)"
+      [paragraphA]="text(about.paragraphA)"
+      [paragraphB]="text(about.paragraphB)"
+      [focusLabel]="text(about.focusLabel)"
+      [focusAreas]="about.focusAreas"
+      [textFn]="text"
+    />
 
-  <app-skills-section
-    [title]="text(labels.stackTitle)"
-    [subtitle]="text(labels.stackSubtitle)"
-    [skills]="skills"
-    [textFn]="text"
-  />
+    <app-skills-section
+      [sectionLabel]="text(labels.stackEyebrow)"
+      [title]="text(labels.stackTitle)"
+      [subtitle]="text(labels.stackSubtitle)"
+      [skills]="skills"
+      [textFn]="text"
+    />
 
-  <app-experience-section [title]="text(labels.experienceTitle)" [experience]="experience" [textFn]="text" />
+    <app-experience-section
+      [sectionLabel]="text(labels.experienceEyebrow)"
+      [title]="text(labels.experienceTitle)"
+      [experience]="experience"
+      [textFn]="text"
+    />
 
-  <app-projects-section
-    [title]="text(labels.projectsTitle)"
-    [projects]="projects"
-    [websiteLabel]="text(labels.website)"
-    [repositoryLabel]="text(labels.repository)"
-    [contactApiLabel]="text(labels.contactApi)"
-    [textFn]="text"
-  />
+    <app-projects-section
+      [sectionLabel]="text(labels.projectsEyebrow)"
+      [title]="text(labels.projectsTitle)"
+      [projects]="projects"
+      [websiteLabel]="text(labels.website)"
+      [repositoryLabel]="text(labels.repository)"
+      [contactApiLabel]="text(labels.contactApi)"
+      [textFn]="text"
+    />
 
-  <app-contact-section
-    [title]="text(labels.contactTitle)"
-    [description]="text(labels.contactDescription)"
-    [email]="'maurobecares26@gmail.com'"
-    [emailHref]="contactLinks.email"
-    [linkedInHref]="contactLinks.linkedin"
-    [githubHref]="contactLinks.github"
-  />
-</main>
+    <app-contact-section
+      [sectionLabel]="text(labels.contactEyebrow)"
+      [kicker]="text(labels.contactKicker)"
+      [title]="text(labels.contactTitle)"
+      [description]="text(labels.contactDescription)"
+      [email]="'maurobecares26@gmail.com'"
+      [emailHref]="contactLinks.email"
+      [linkedInHref]="contactLinks.linkedin"
+      [githubHref]="contactLinks.github"
+    />
+  </main>
+
+  <footer>
+    <p>© 2026 Mauro Becares</p>
+    <p class="footer-status"><span aria-hidden="true"></span>{{ text(hero.availability) }}</p>
+    <a href="#inicio">{{ text(labels.backToTop) }} ↑</a>
+  </footer>
+</div>

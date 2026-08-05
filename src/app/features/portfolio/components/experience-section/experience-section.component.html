@@ -1,16 +1,25 @@
 <section class="section" id="experiencia">
-  <h2>{{ title }}</h2>
+  <div class="section-heading">
+    <span>03 / {{ sectionLabel }}</span>
+    <h2>{{ title }}</h2>
+  </div>
+
   <div class="timeline">
-    @for (job of experience; track job.company + job.role) {
+    @for (job of experience; track job.company + job.role; let index = $index) {
       <article class="timeline-item">
-        <p class="period">{{ textFn(job.period) }}</p>
-        <h3>{{ job.company }}</h3>
-        <p class="job-role">{{ job.role }}</p>
-        <ul>
-          @for (highlight of job.highlights; track textFn(highlight)) {
-            <li>{{ textFn(highlight) }}</li>
-          }
-        </ul>
+        <div class="timeline-meta">
+          <span>0{{ index + 1 }}</span>
+          <p class="period">{{ textFn(job.period) }}</p>
+        </div>
+        <div class="timeline-content">
+          <h3>{{ job.company }}</h3>
+          <p class="job-role">{{ job.role }}</p>
+          <ul>
+            @for (highlight of job.highlights; track textFn(highlight)) {
+              <li>{{ textFn(highlight) }}</li>
+            }
+          </ul>
+        </div>
       </article>
     }
   </div>

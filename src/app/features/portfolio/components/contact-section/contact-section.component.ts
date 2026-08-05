@@ -6,6 +6,8 @@ import { Component, Input } from '@angular/core';
   styleUrl: './contact-section.component.scss'
 })
 export class ContactSectionComponent {
+  @Input({ required: true }) sectionLabel!: string;
+  @Input({ required: true }) kicker!: string;
   @Input({ required: true }) title!: string;
   @Input({ required: true }) description!: string;
   @Input({ required: true }) email!: string;

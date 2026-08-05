@@ -1,5 +1,22 @@
 <section class="section about" id="sobre-mi">
-  <h2>{{ title }}</h2>
-  <p>{{ paragraphA }}</p>
-  <p>{{ paragraphB }}</p>
+  <div class="section-heading">
+    <span>01 / {{ sectionLabel }}</span>
+    <h2>{{ title }}</h2>
+  </div>
+
+  <div class="about-layout">
+    <div class="about-copy">
+      <p class="lead">{{ paragraphA }}</p>
+      <p>{{ paragraphB }}</p>
+    </div>
+
+    <aside class="focus-card">
+      <p class="focus-label">{{ focusLabel }}</p>
+      <ul>
+        @for (area of focusAreas; track textFn(area)) {
+          <li><span aria-hidden="true">↗</span>{{ textFn(area) }}</li>
+        }
+      </ul>
+    </aside>
+  </div>
 </section>

@@ -24,6 +24,7 @@ export type Experience = {
 
 export type Project = {
   name: string;
+  kind: LocalizedText;
   description: LocalizedText;
   stack: string;
   website?: string;

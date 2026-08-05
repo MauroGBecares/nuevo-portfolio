@@ -7,6 +7,7 @@ import { LocalizedText, Project } from '../../models/portfolio.models';
   styleUrl: './projects-section.component.scss'
 })
 export class ProjectsSectionComponent {
+  @Input({ required: true }) sectionLabel!: string;
   @Input({ required: true }) title!: string;
   @Input({ required: true }) projects!: Project[];
   @Input({ required: true }) websiteLabel!: string;

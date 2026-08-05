@@ -1,29 +1,52 @@
 <header class="hero" id="inicio">
   <div class="hero-layout">
     <div class="hero-content">
+      <p class="availability"><span aria-hidden="true"></span>{{ availability }}</p>
       <p class="eyebrow">{{ eyebrow }}</p>
       <h1>{{ headline }}</h1>
       <p class="role">{{ role }}</p>
       <p class="intro">{{ intro }}</p>
 
+      <div class="quick-facts" aria-label="Perfil profesional">
+        <span>{{ location }}</span>
+        <span>{{ status }}</span>
+      </div>
+
       <div class="hero-actions">
-        <a class="button solid" href="#proyectos">{{ primaryActionLabel }}</a>
-        <a class="button ghost" [href]="emailHref">{{ secondaryActionLabel }}</a>
+        <a class="button solid" href="#proyectos">
+          {{ primaryActionLabel }} <span aria-hidden="true">↘</span>
+        </a>
+        <a class="button ghost" [href]="emailHref">
+          {{ secondaryActionLabel }} <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
 
-    <aside class="profile-card">
-      <img src="img/foto-perfil.png" alt="Foto de Mauro Becares" loading="eager" />
-      <p class="location">{{ location }}</p>
-      <p class="status">{{ status }}</p>
+    <aside class="profile-card" aria-label="Mauro Becares">
+      <div class="profile-frame">
+        <img
+          src="img/foto-perfil-profesional.png"
+          alt="Retrato profesional de Mauro Becares"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="photo-label">FULLSTACK<br />DEVELOPER</span>
+      </div>
+      <div class="profile-caption">
+        <span>Rosario, ARG</span>
+        <span>UTC−3</span>
+      </div>
     </aside>
   </div>
 
   <div class="metrics-grid">
-    @for (metric of metrics; track metric.value) {
+    @for (metric of metrics; track metric.value; let index = $index) {
       <article class="metric-card">
-        <h2>{{ metric.value }}</h2>
-        <p>{{ textFn(metric.label) }}</p>
+        <span class="metric-index">0{{ index + 1 }}</span>
+        <div>
+          <h2>{{ metric.value }}</h2>
+          <p>{{ textFn(metric.label) }}</p>
+        </div>
       </article>
     }
   </div>

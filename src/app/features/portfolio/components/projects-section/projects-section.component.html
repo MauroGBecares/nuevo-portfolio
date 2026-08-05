@@ -1,19 +1,37 @@
 <section class="section" id="proyectos">
-  <h2>{{ title }}</h2>
+  <div class="section-heading">
+    <span>04 / {{ sectionLabel }}</span>
+    <h2>{{ title }}</h2>
+  </div>
 
   <div class="projects-grid">
-    @for (project of projects; track project.name) {
-      <article class="project-card">
+    @for (project of projects; track project.name; let index = $index) {
+      <article class="project-card" [class.featured]="index === 0">
+        <div class="project-topline">
+          <span>0{{ index + 1 }}</span>
+          <span class="project-kind">{{ textFn(project.kind) }}</span>
+        </div>
         <h3>{{ project.name }}</h3>
         <p>{{ textFn(project.description) }}</p>
         <p class="stack">{{ project.stack }}</p>
         <div class="project-links">
           @if (project.website) {
-            <a [href]="project.website" target="_blank" rel="noreferrer">{{ websiteLabel }}</a>
+            <a
+              class="primary-link"
+              [href]="project.website"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {{ websiteLabel }} <span aria-hidden="true">↗</span>
+            </a>
           }
-          <a [href]="project.repository" target="_blank" rel="noreferrer">{{ repositoryLabel }}</a>
+          <a [href]="project.repository" target="_blank" rel="noreferrer">
+            {{ repositoryLabel }} <span aria-hidden="true">↗</span>
+          </a>
           @if (project.extraRepository) {
-            <a [href]="project.extraRepository" target="_blank" rel="noreferrer">{{ contactApiLabel }}</a>
+            <a [href]="project.extraRepository" target="_blank" rel="noreferrer">
+              {{ contactApiLabel }} <span aria-hidden="true">↗</span>
+            </a>
           }
         </div>
       </article>

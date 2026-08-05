@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, inject } from '@angular/core';
 import {
   ABOUT,
   CONTACT_LINKS,
@@ -36,6 +37,8 @@ import { ContactSectionComponent } from '../components/contact-section/contact-s
   styleUrl: './portfolio-page.component.scss'
 })
 export class PortfolioPageComponent {
+  private readonly document = inject(DOCUMENT);
+
   protected locale: Locale = 'es';
 
   protected readonly headline = HEADLINE;
@@ -54,6 +57,7 @@ export class PortfolioPageComponent {
 
   protected setLocale(nextLocale: Locale): void {
     this.locale = nextLocale;
+    this.document.documentElement.lang = nextLocale;
   }
 
   protected text = (copy: LocalizedText): string => copy[this.locale];

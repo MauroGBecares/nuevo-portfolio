@@ -1,11 +1,17 @@
 <section class="section stack-showcase" id="skills">
-  <h2>{{ title }}</h2>
-  <p class="section-subtitle">{{ subtitle }}</p>
+  <div class="section-heading">
+    <span>02 / {{ sectionLabel }}</span>
+    <div>
+      <h2>{{ title }}</h2>
+      <p class="section-subtitle">{{ subtitle }}</p>
+    </div>
+  </div>
 
   <div class="skills-board">
-    @for (group of skills; track textFn(group.title)) {
+    @for (group of skills; track textFn(group.title); let groupIndex = $index) {
       <article class="skill-group">
         <div class="group-header">
+          <span>0{{ groupIndex + 1 }}</span>
           <h3>{{ textFn(group.title) }}</h3>
         </div>
 
